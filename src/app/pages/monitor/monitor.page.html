@@ -1,0 +1,78 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Monitoreo Ambiental</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <!-- Tarjeta de selección y entrada manual -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Ubicación Geográfica</ion-card-title>
+      <ion-card-subtitle>Elige una ciudad o ingresa coordenadas</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <!-- Botones de 3 ubicaciones predefinidas -->
+      <ion-grid>
+        <ion-row>
+          <ion-col size="4" *ngFor="let c of ciudades">
+            <ion-button expand="block" size="small" fill="outline" (click)="seleccionarCiudad(c)">
+              {{ c.nombre }}
+            </ion-button>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+
+      <!-- Inputs manuales de Latitud y Longitud -->
+      <ion-item>
+        <ion-input label="Latitud" labelPlacement="stacked" type="number" [(ngModel)]="latitud"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-input label="Longitud" labelPlacement="stacked" type="number" [(ngModel)]="longitud"></ion-input>
+      </ion-item>
+
+      <ion-button expand="block" class="ion-margin-top" (click)="consultarManual()">
+        Consultar Telemetría
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Indicador de carga -->
+  <div class="ion-text-center ion-padding" *ngIf="cargando">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Consultando Open-Meteo...</p>
+  </div>
+
+  <!-- Mensaje de error -->
+  <ion-card color="danger" *ngIf="errorMsg">
+    <ion-card-content>{{ errorMsg }}</ion-card-content>
+  </ion-card>
+
+  <!-- Resultados climáticos en tiempo real -->
+  <ion-card *ngIf="clima && !cargando">
+    <ion-card-header>
+      <ion-card-subtitle>Telemetría en tiempo real</ion-card-subtitle>
+      <ion-card-title>{{ ubicacionActual }}</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-grid>
+        <ion-row class="ion-text-center">
+          <ion-col size="4">
+            <h3><strong>{{ clima.current.temperature_2m }} {{ clima.current_units.temperature_2m }}</strong></h3>
+            <p>Temperatura</p>
+          </ion-col>
+          <ion-col size="4">
+            <h3><strong>{{ clima.current.relative_humidity_2m }} {{ clima.current_units.relative_humidity_2m }}</strong></h3>
+            <p>Humedad</p>
+          </ion-col>
+          <ion-col size="4">
+            <h3><strong>{{ clima.current.wind_speed_10m }} {{ clima.current_units.wind_speed_10m }}</strong></h3>
+            <p>Viento</p>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-card-content>
+  </ion-card>
+</ion-content>
